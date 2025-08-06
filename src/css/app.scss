@@ -1,0 +1,259 @@
+// app global css in SCSS form
+
+// Import Sass map functions
+@use 'sass:map';
+
+// Import Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+// Global styles
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $typography-font-family;
+  font-size: $body-font-size;
+  line-height: $body-line-height;
+  color: $dark;
+}
+
+// Typography
+h1 {
+  font-size: map.get($h1, 'size');
+  line-height: map.get($h1, 'line-height');
+  letter-spacing: map.get($h1, 'letter-spacing');
+  font-weight: map.get($h1, 'weight');
+}
+h2 {
+  font-size: map.get($h2, 'size');
+  line-height: map.get($h2, 'line-height');
+  letter-spacing: map.get($h2, 'letter-spacing');
+  font-weight: map.get($h2, 'weight');
+}
+h3 {
+  font-size: map.get($h3, 'size');
+  line-height: map.get($h3, 'line-height');
+  letter-spacing: map.get($h3, 'letter-spacing');
+  font-weight: map.get($h3, 'weight');
+}
+h4 {
+  font-size: map.get($h4, 'size');
+  line-height: map.get($h4, 'line-height');
+  letter-spacing: map.get($h4, 'letter-spacing');
+  font-weight: map.get($h4, 'weight');
+}
+h5 {
+  font-size: map.get($h5, 'size');
+  line-height: map.get($h5, 'line-height');
+  letter-spacing: map.get($h5, 'letter-spacing');
+  font-weight: map.get($h5, 'weight');
+}
+h6 {
+  font-size: map.get($h6, 'size');
+  line-height: map.get($h6, 'line-height');
+  letter-spacing: map.get($h6, 'letter-spacing');
+  font-weight: map.get($h6, 'weight');
+}
+
+// Cards
+.q-card {
+  border-radius: $card-border-radius;
+  transition: $generic-hover-transition;
+}
+
+// Buttons
+.q-btn {
+  border-radius: $button-border-radius;
+  text-transform: none;
+  font-weight: 500;
+}
+
+// Inputs
+.q-field--filled .q-field__control {
+  border-radius: $input-border-radius;
+}
+
+// Animations
+.animated {
+  animation-duration: 0.3s;
+  animation-fill-mode: both;
+}
+
+.fadeIn {
+  animation-name: fadeIn;
+}
+
+.fadeOut {
+  animation-name: fadeOut;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+// Utility classes
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.cursor-move {
+  cursor: move;
+}
+
+// Scrollbar styles
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $grey-2;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $grey-5;
+  border-radius: 4px;
+
+  &:hover {
+    background: $grey-6;
+  }
+}
+
+// Page transitions
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+// Responsive helpers
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+  h2 {
+    font-size: 1.75rem;
+  }
+  h3 {
+    font-size: 1.5rem;
+  }
+  h4 {
+    font-size: 1.25rem;
+  }
+  h5 {
+    font-size: 1.125rem;
+  }
+  h6 {
+    font-size: 1rem;
+  }
+}
+
+// Custom color utilities
+.text-primary {
+  color: $primary !important;
+}
+.text-secondary {
+  color: $secondary !important;
+}
+.text-accent {
+  color: $accent !important;
+}
+.text-positive {
+  color: $positive !important;
+}
+.text-negative {
+  color: $negative !important;
+}
+.text-info {
+  color: $info !important;
+}
+.text-warning {
+  color: $warning !important;
+}
+
+.bg-primary {
+  background-color: $primary !important;
+}
+.bg-secondary {
+  background-color: $secondary !important;
+}
+.bg-accent {
+  background-color: $accent !important;
+}
+.bg-positive {
+  background-color: $positive !important;
+}
+.bg-negative {
+  background-color: $negative !important;
+}
+.bg-info {
+  background-color: $info !important;
+}
+.bg-warning {
+  background-color: $warning !important;
+}
+
+// Loading states
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+// Custom shadows
+.shadow-1 {
+  box-shadow: $shadow-1;
+}
+.shadow-2 {
+  box-shadow: $shadow-2;
+}
+.shadow-3 {
+  box-shadow: $shadow-3;
+}
+.shadow-4 {
+  box-shadow: $shadow-4;
+}
+.shadow-5 {
+  box-shadow: $shadow-5;
+}
+
+// Hover effects
+.hover-lift {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-3;
+  }
+}
